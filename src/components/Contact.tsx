@@ -27,7 +27,7 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="relative py-20 min-h-screen">
+    <section id="contact" className="relative pt-28 pb-20 min-h-screen">
       <AnimatePresence>
         {!showFinale && (
           <motion.div 

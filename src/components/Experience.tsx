@@ -99,18 +99,18 @@ const Experience: React.FC = () => {
   const x = useTransform(scrollYProgress, [0.1, 0.9], [0, -shift]);
 
   return (
-    <section id="experience" ref={targetRef} className="relative h-[400vh] bg-background">
-      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden">
+    <section id="experience" ref={targetRef} className="relative h-[400vh] w-screen max-w-none self-start" style={{ marginLeft: "calc(50% - 50vw)" }}>
+      <div className="sticky top-0 h-screen flex flex-col justify-center overflow-hidden pt-24 pb-6">
         {/* Section Header */}
-        <div className="px-6 md:px-24 mb-8 flex items-center gap-4 z-20">
+        <div className="px-6 md:px-24 mb-6 flex items-center gap-4 z-20">
           <Route className="text-primary w-8 h-8" />
           <h3 className="font-display text-2xl md:text-3xl text-on-surface uppercase">
-            Experience // <span className="text-primary font-mono text-sm tracking-widest">SYS.LOG.03</span>
+            Experience
           </h3>
         </div>
 
         {/* Horizontal Scroll Content */}
-        <div className="relative flex items-center h-[70vh]">
+        <div className="relative flex items-center">
            {/* Center Horizon Line */}
           <div className="absolute top-1/2 left-0 w-full h-[1px] bg-primary/20 -translate-y-1/2 z-0" />
           <div className="absolute top-1/2 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent -translate-y-1/2 z-0 opacity-50 blur-[2px]" />
@@ -119,7 +119,7 @@ const Experience: React.FC = () => {
             {experiences.map((exp, index) => (
               <div 
                 key={index}
-                className={`flex-shrink-0 w-[85vw] md:w-[500px] glass-panel p-8 rounded-xl flex flex-col group transition-all duration-500 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(207,188,255,0.15)] ${index % 2 === 1 ? 'md:mt-12' : 'md:mb-12'}`}
+                className="flex-shrink-0 w-[85vw] md:w-[480px] max-h-[calc(100vh-15rem)] overflow-y-auto glass-panel !bg-background/90 backdrop-blur-md p-6 rounded-xl flex flex-col group transition-all duration-500 hover:border-primary/50 hover:shadow-[0_0_30px_rgba(207,188,255,0.15)]"
               >
                 <div className="flex justify-between items-start mb-4">
                   <div className="max-w-[70%]">
@@ -131,11 +131,7 @@ const Experience: React.FC = () => {
                   </span>
                 </div>
 
-                <div className="h-32 mb-6 w-full bg-surface-bright/20 rounded-lg flex items-center justify-center border border-outline/10 group-hover:bg-primary/5 transition-colors">
-                  {exp.icon}
-                </div>
-
-                <ul className="space-y-3 mb-6 flex-grow">
+                <ul className="space-y-2.5 mb-5 flex-grow">
                   {exp.achievements.map((item, i) => (
                     <li key={i} className="flex items-start gap-2">
                       <CheckCircle className="text-primary w-3.5 h-3.5 mt-1 flex-shrink-0" />
@@ -153,13 +149,11 @@ const Experience: React.FC = () => {
                 </div>
               </div>
             ))}
-            {/* Spacer for end of scroll */}
-            <div className="w-[20vw] flex-shrink-0" />
           </motion.div>
         </div>
 
         {/* Scroll Indicator */}
-        <div className="flex justify-center mt-8 gap-4 items-center text-on-surface-variant/40">
+        <div className="flex justify-center mt-6 gap-4 items-center text-on-surface-variant/40">
            <div className="h-[1px] w-12 bg-primary/20" />
            <span className="font-display text-[10px] tracking-[0.3em] uppercase">Scroll Axis</span>
            <div className="h-[1px] w-12 bg-primary/20" />

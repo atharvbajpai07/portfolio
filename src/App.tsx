@@ -7,7 +7,6 @@ import Experience from "./components/Experience";
 import Work from "./components/Work";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
-import HUD from "./components/HUD";
 
 function App() {
   const containerRef = useRef(null);
@@ -26,7 +25,7 @@ function App() {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full overflow-hidden bg-background text-on-surface font-mono selection:bg-primary/30 min-h-screen">
+    <div ref={containerRef} className="relative w-full overflow-x-clip bg-background text-on-surface font-mono selection:bg-primary/30 min-h-screen">
       
       {/* Loading Overlay */}
       {isLoading && (
@@ -39,9 +38,6 @@ function App() {
           </div>
         </div>
       )}
-
-      {/* Global HUD */}
-      <HUD />
 
       {/* Global 3D WebGL Scene */}
       <Scene scrollProgress={scrollYProgress} />

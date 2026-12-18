@@ -85,7 +85,7 @@ const skills = [
 const Skills: React.FC = () => {
   return (
     <section id="skills" className="relative py-10 overflow-hidden flex flex-col items-center justify-center min-h-screen">
-      <div className="text-center z-10 mb-12 md:absolute md:top-0 md:left-1/2 md:-translate-x-1/2 md:mb-0">
+      <div className="text-center z-10 mb-12 md:absolute md:top-24 md:left-1/2 md:-translate-x-1/2 md:mb-0">
         <motion.h2 
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 0.8, y: 0 }}

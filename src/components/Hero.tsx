@@ -6,7 +6,7 @@ const Hero: React.FC = () => {
   const techTags = ["REACT", "REACT NATIVE", "NEXT.JS", "TYPESCRIPT", "PYTHON"];
 
   return (
-    <section className="relative min-height-screen flex flex-col items-center justify-center py-20 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
