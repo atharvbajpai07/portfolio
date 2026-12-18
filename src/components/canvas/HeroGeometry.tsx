@@ -47,8 +47,8 @@ export default function HeroGeometry({ scrollProgress }: HeroGeometryProps) {
 
                     {/* Glass-like material reflecting environmental lights */}
                     <meshPhysicalMaterial
-                        color="#8b5cf6"
-                        emissive="#10002b"
+                        color="#cfbcff"
+                        emissive="#381e72"
                         roughness={0.1}
                         metalness={0.8}
                         reflectivity={1}
@@ -65,7 +65,7 @@ export default function HeroGeometry({ scrollProgress }: HeroGeometryProps) {
                 {/* Inner core mesh */}
                 <mesh position={[2, 0, 0]}>
                     <icosahedronGeometry args={[0.8, 0]} />
-                    <meshBasicMaterial color="#06b6d4" wireframe />
+                    <meshBasicMaterial color="#e7c365" wireframe />
                 </mesh>
             </Float>
         </PresentationControls>

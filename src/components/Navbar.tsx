@@ -1,30 +1,57 @@
-import { motion } from "framer-motion";
-import { Linkedin } from "lucide-react";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Terminal, Wifi } from 'lucide-react';
 
-export default function Navbar() {
-    return (
-        <motion.nav
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="fixed top-6 left-1/2 -translate-x-1/2 z-50 glass px-6 py-3 rounded-full flex items-center justify-between gap-8 text-sm font-medium w-[90vw] md:w-max max-w-2xl border border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)]"
+const Navbar: React.FC = () => {
+  const navLinks = [
+    { name: "EXPERIENCE", href: "#experience" },
+    { name: "PROJECTS", href: "#work" },
+    { name: "SKILLS", href: "#skills" },
+    { name: "CONTACT", href: "#contact" },
+  ];
+
+  return (
+    <nav className="fixed top-0 w-full bg-gradient-to-b from-background/80 to-transparent backdrop-blur-xl border-b border-primary/20 shadow-[0_0_30px_rgba(207,188,255,0.1)] flex justify-between items-center px-6 md:px-24 py-6 z-50">
+      <motion.div 
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        className="font-display text-xl font-bold tracking-widest text-primary"
+      >
+        AB-OS // V.1.0
+      </motion.div>
+
+      <div className="hidden md:flex gap-8 items-center">
+        {navLinks.map((link, index) => (
+          <motion.a 
+            key={link.name}
+            href={link.href}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className="font-display text-xs tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300 relative group"
+          >
+            {link.name}
+            <span className="absolute -bottom-1 left-0 w-0 h-[1px] bg-primary transition-all group-hover:w-full" />
+          </motion.a>
+        ))}
+      </div>
+
+      <div className="flex gap-4">
+        <motion.div 
+          whileHover={{ scale: 1.1 }}
+          className="text-primary cursor-pointer hover:drop-shadow-[0_0_8px_rgba(207,188,255,0.8)] transition-all"
         >
-            <a href="#" className="font-display font-bold text-xl tracking-tighter hover:text-primary transition-colors">
-                AB<span className="text-primary">.</span>
-            </a>
+          <Terminal className="w-5 h-5" />
+        </motion.div>
+        <motion.div 
+          whileHover={{ scale: 1.1 }}
+          className="text-primary cursor-pointer hover:drop-shadow-[0_0_8px_rgba(207,188,255,0.8)] transition-all"
+        >
+          <Wifi className="w-5 h-5" />
+        </motion.div>
+      </div>
+    </nav>
+  );
+};
 
-            <div className="hidden md:flex items-center gap-8 text-white/70">
-                <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-                <a href="#projects" className="hover:text-white transition-colors">Work</a>
-                <a href="#skills" className="hover:text-white transition-colors">Skills</a>
-                <a href="#contact" className="hover:text-white transition-colors">Contact</a>
-            </div>
-
-            <div className="flex items-center gap-5 md:border-l md:border-white/20 md:pl-5">
-                <a href="https://linkedin.com/in/atharv-bajpai" target="_blank" rel="noreferrer" className="text-white/70 hover:text-white hover:scale-110 transition-all">
-                    <Linkedin className="w-5 h-5" />
-                </a>
-            </div>
-        </motion.nav>
-    );
-}
+export default Navbar;

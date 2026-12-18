@@ -16,9 +16,9 @@ export default function Particles({ scrollProgress }: ParticlesProps) {
         const positions = new Float32Array(count * 3);
         const colors = new Float32Array(count * 3);
         const colorTheme = [
-            new THREE.Color("#8b5cf6"), // primary (purple)
-            new THREE.Color("#3b82f6"), // secondary (blue)
-            new THREE.Color("#06b6d4"), // accent (cyan)
+            new THREE.Color("#cfbcff"), // primary
+            new THREE.Color("#cdc0e9"), // secondary
+            new THREE.Color("#e7c365"), // tertiary
             new THREE.Color("#ffffff"), // white
         ];
 

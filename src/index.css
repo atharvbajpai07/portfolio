@@ -1,33 +1,100 @@
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Figtree:ital,wght@0,300..900;1,300..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #8b5cf6;
-  --color-secondary: #3b82f6;
-  --color-accent: #06b6d4;
-  --color-background: #050505;
+  --color-primary: #cfbcff;
+  --color-on-primary: #381e72;
+  --color-primary-container: #6750a4;
+  --color-on-primary-container: #e0d2ff;
+  
+  --color-secondary: #cdc0e9;
+  --color-on-secondary: #342b4b;
+  --color-secondary-container: #4d4465;
+  --color-on-secondary-container: #bfb2da;
 
-  --font-sans: "Figtree", ui-sans-serif, system-ui;
-  --font-display: "Bricolage Grotesque", sans-serif;
-  --font-mono: "Google Sans Code", monospace;
+  --color-tertiary: #e7c365;
+  --color-on-tertiary: #3e2e00;
+  --color-tertiary-container: #c9a74d;
+  --color-on-tertiary-container: #503d00;
+
+  --color-background: #050505;
+  --color-surface: #141218;
+  --color-surface-bright: #3b383e;
+  --color-surface-dim: #141218;
+  
+  --color-on-surface: #e6e0e9;
+  --color-on-surface-variant: #cbc4d2;
+  
+  --color-outline: #948e9c;
+  --color-outline-variant: #494551;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-sans: "Space Grotesk", sans-serif;
+
+  /* Spacing and Roundness */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --radius-xl: 0.5rem;
+  --radius-full: 9999px;
+
+  --spacing-unit: 4px;
+  --spacing-gutter: 24px;
+  --spacing-margin-desktop: 80px;
+  --spacing-margin-mobile: 24px;
+  --spacing-section-gap: 160px;
+
+  /* Custom Animations */
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px rgba(207,188,255,0.2); }
+    50% { opacity: .7; box-shadow: 0 0 40px rgba(207,188,255,0.5); }
+  }
+  @keyframes fade-in {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  --animate-spin-slow: spin-slow 30s linear infinite;
+  --animate-pulse-glow: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fade-in 1s ease-out forwards;
 }
 
 @layer base {
   body {
-    @apply bg-background text-white font-sans antialiased overflow-x-hidden;
+    @apply bg-background text-on-surface font-mono antialiased overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 50%, rgba(207, 188, 255, 0.05) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
   }
 
   html {
     scroll-behavior: smooth;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-white/[0.02] backdrop-blur-[12px] border border-white/[0.05] shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-[20px] border border-primary/[0.2];
   }
 
-  .glass-card {
-    @apply bg-white/[0.03] backdrop-blur-[16px] border border-white/[0.08] shadow-[0_8px_32px_0_rgba(0,0,0,0.3)] rounded-2xl hover:bg-white/[0.06] hover:border-white/[0.15] hover:shadow-[0_8px_32px_0_rgba(139,92,246,0.2)] transition-all duration-500;
+  .luminous-text {
+    text-shadow: 0 0 20px rgba(207, 188, 255, 0.3);
+  }
+
+  .tech-tag {
+    @apply border border-primary/[0.3] px-3 py-1 rounded-[2px] font-display text-[12px] tracking-[0.1em] text-on-surface-variant bg-primary/[0.05] backdrop-blur-[4px];
+  }
+
+  .btn-primary {
+    @apply border border-primary bg-transparent text-primary font-display text-[14px] font-semibold tracking-[0.2em] px-8 py-4 rounded-[2px] cursor-pointer transition-all duration-300 relative overflow-hidden shadow-[0_0_15px_rgba(207,188,255,0.1)] hover:bg-primary/[0.1] hover:shadow-[0_0_30px_rgba(207,188,255,0.3)] hover:text-shadow-[0_0_8px_rgba(207,188,255,0.5)] uppercase;
   }
 }

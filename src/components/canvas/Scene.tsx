@@ -19,8 +19,8 @@ export default function Scene({ scrollProgress }: SceneProps) {
             >
                 <color attach="background" args={["#050505"]} />
                 <ambientLight intensity={0.5} />
-                <directionalLight position={[10, 10, 5]} intensity={1.5} color={"#8b5cf6"} />
-                <directionalLight position={[-10, -10, -5]} intensity={1} color={"#06b6d4"} />
+                <directionalLight position={[10, 10, 5]} intensity={1.5} color={"#cfbcff"} />
+                <directionalLight position={[-10, -10, -5]} intensity={1} color={"#e7c365"} />
 
                 <Suspense fallback={null}>
                     <Particles scrollProgress={scrollProgress} />

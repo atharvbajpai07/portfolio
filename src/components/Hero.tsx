@@ -1,90 +1,72 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
-import { ArrowRight, Download, Linkedin, Mail } from "lucide-react";
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
-export default function Hero() {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({
-        target: ref,
-        offset: ["start start", "end start"]
-    });
+const Hero: React.FC = () => {
+  const techTags = ["REACT", "REACT NATIVE", "NEXT.JS", "TYPESCRIPT", "PYTHON"];
 
-    const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-    const opacity = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  return (
+    <section className="relative min-height-screen flex flex-col items-center justify-center py-20 overflow-hidden">
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.5, ease: "easeOut" }}
+        className="text-center z-10"
+      >
+        <motion.h2 
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.8 }}
+          transition={{ delay: 0.5, duration: 1 }}
+          className="font-display text-sm tracking-[0.3em] text-primary mb-4 uppercase"
+        >
+          React · React Native · Next.js
+        </motion.h2>
 
-    return (
-        <section ref={ref} className="min-h-screen pt-32 pb-16 flex flex-col justify-center relative">
-            <motion.div style={{ y, opacity }} className="max-w-4xl mx-auto relative z-10 flex flex-col items-center text-center">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="inline-flex glass px-4 py-2 rounded-full text-sm font-mono text-primary mb-6 items-center bg-primary/10 border-primary/30"
-                >
-                    <span className="relative flex h-3 w-3 mr-3">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
-                    </span>
-                    Available for new opportunities
-                </motion.div>
+        <motion.h1 
+          className="font-display text-5xl md:text-[96px] text-on-surface font-bold tracking-tighter luminous-text mb-4"
+        >
+          ATHARV BAJPAI
+        </motion.h1>
 
-                <motion.h1
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.3 }}
-                    className="text-5xl sm:text-7xl md:text-8xl font-display font-extrabold tracking-tight leading-[1.1] mb-6"
-                >
-                    Atharv <br /> Bajpai.
-                </motion.h1>
+        <motion.p 
+          className="font-display text-lg md:text-2xl text-on-surface-variant font-medium tracking-[0.2em] mb-8 uppercase"
+        >
+          Lead Frontend Engineer
+        </motion.p>
 
-                <motion.h2
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.35 }}
-                    className="text-2xl md:text-3xl font-sans text-white/70 font-light mb-6"
-                >
-                    Crafting futuristic <span className="text-primary font-medium">Frontend Experiences</span>
-                </motion.h2>
+        <div className="flex flex-wrap justify-center gap-4 mb-16">
+          {techTags.map((tag, index) => (
+            <motion.span 
+              key={tag}
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.8 + index * 0.1 }}
+              className="tech-tag"
+            >
+              {tag}
+            </motion.span>
+          ))}
+        </div>
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.4 }}
-                    className="text-base sm:text-lg md:text-xl text-white/50 font-sans max-w-2xl mx-auto mb-10 leading-relaxed"
-                >
-                    Frontend Engineer with 4+ years of experience building scalable web and mobile products. Focused on React, React Native, and pushing the boundaries of what's possible in the browser.
-                </motion.p>
+        <motion.a 
+          href="#experience"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className="btn-primary animate-pulse-glow flex items-center gap-2 group mx-auto w-fit no-underline"
+        >
+          View My Experience
+          <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+        </motion.a>
+      </motion.div>
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.5 }}
-                    className="flex flex-wrap items-center gap-4"
-                >
-                    <a href="#projects" className="group relative inline-flex items-center justify-center px-8 py-4 font-medium text-white bg-white/10 border border-white/20 rounded-full overflow-hidden transition-all hover:bg-white/20 hover:scale-105 active:scale-95 glass">
-                        <span className="relative flex items-center gap-2">
-                            View Work <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </span>
-                    </a>
-                    <a href="/Atharv_Bajpai_Resume.pdf" download="Atharv_Bajpai_Resume.pdf" className="inline-flex items-center justify-center px-8 py-4 font-medium text-white/80 hover:text-white transition-colors gap-2">
-                        <Download className="w-4 h-4" /> Resume
-                    </a>
-                </motion.div>
+      {/* Background Decorative Rings (CSS Fallback for WebGL) */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-20">
+        <div className="absolute inset-0 border border-dashed border-primary/20 rounded-full animate-spin-slow" />
+        <div className="absolute inset-[10%] border border-primary/10 rounded-full rotate-45" />
+        <div className="absolute inset-[20%] border border-primary/5 rounded-full -rotate-12" />
+      </div>
+    </section>
+  );
+};
 
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: 0.6 }}
-                    className="flex items-center gap-6 mt-12 text-white/40"
-                >
-                    <a href="https://linkedin.com/in/atharv-bajpai" target="_blank" rel="noreferrer" className="hover:text-primary transition-colors hover:scale-110">
-                        <Linkedin className="w-6 h-6" />
-                    </a>
-                    <a href="mailto:atharvbajpai07@gmail.com" className="hover:text-primary transition-colors hover:scale-110">
-                        <Mail className="w-6 h-6" />
-                    </a>
-                </motion.div>
-            </motion.div>
-        </section>
-    );
-}
+export default Hero;
