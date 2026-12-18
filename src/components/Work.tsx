@@ -19,10 +19,13 @@ const projects: Project[] = [
   {
     title: "ALMAARI",
     role: "Lead Frontend Engineer (Equity) · 2026 – Present",
-    stack: "React Native, React, Transformers.js, ONNX",
-    impact: "AI clothing app with on-device background removal and clothing classification. In development; APK demo available.",
+    stack: "Flutter, React, TypeScript, Capacitor, React Native",
+    impact: "AI wardrobe and stylist app: catalogues clothes from photos, suggests outfits and offers virtual try-on. Android demo APK available.",
     icon: <Brain className={iconCls} />,
-    links: [{ label: "Source", href: "https://github.com/atharvbajpai07/ClothingAIApp" }],
+    links: [
+      { label: "Download APK", href: "https://github.com/atharvbajpai07/portfolio/releases/download/almaari-demo/almaari-927f6e5.apk" },
+      { label: "AI prototype", href: "https://github.com/atharvbajpai07/ClothingAIApp" },
+    ],
   },
   {
     title: "BRUISED PASSPORTS",

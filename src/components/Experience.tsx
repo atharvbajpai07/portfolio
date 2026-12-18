@@ -5,17 +5,17 @@ import { Route, Network, Wallet, Shield, Briefcase, CheckCircle } from 'lucide-r
 const experiences = [
   {
     role: "Lead Frontend Engineer (Equity)",
-    company: "ALMAARI · 2026 – PRESENT",
+    company: "ALMAARI · JUL 2026 – PRESENT",
     status: "CURRENT_NODE",
     icon: <Route className="w-12 h-12 text-primary/40" />,
     color: "text-tertiary",
     borderColor: "border-tertiary/30",
     bgColor: "bg-tertiary/5",
     achievements: [
-      "Building an AI clothing app: React Native app and React web demo.",
-      "Background removal and clothing classification with Hugging Face, Transformers.js and ONNX Runtime Web."
+      "Lead frontend for an AI wardrobe and stylist app: catalogues clothes from photos, suggests outfits, virtual try-on.",
+      "Built the React + Capacitor Android app (about 50 API integrations), then the Flutter rebuild with a team."
     ],
-    tech: ["React Native", "React", "Transformers.js", "Hugging Face"]
+    tech: ["Flutter", "React", "TypeScript", "Capacitor"]
   },
   {
     role: "Freelance Frontend Developer",
