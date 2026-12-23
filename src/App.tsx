@@ -78,7 +78,7 @@ function Timeline({ skill }: { skill: string }) {
           style={{ marginLeft: `${((index(r.from) - start) / span) * 100}%`, width: `${((index(r.to ?? now) - index(r.from) + 1) / span) * 100}%` }}
           title={`${r.title}, ${r.company}: ${month(r.from)} – ${r.to ? month(r.to) : "now"}`}
         >
-          <span className={index(r.from) - start > span * 0.7 ? "left" : ""}>{r.company}</span>
+          <span className={index(r.from) - start > span * 0.55 ? "left" : ""}>{r.company}</span>
         </button>
       ))}
       <div className="years">{[2021, 2022, 2023, 2024, 2025, 2026].map((y) => (
